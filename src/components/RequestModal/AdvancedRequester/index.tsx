@@ -78,8 +78,8 @@ const AdvancedRequester = ({
     }
   );
   const [selectedServer, setSelectedServer] = useState<number | null>(
-    defaultOverrides?.server !== undefined && defaultOverrides?.server >= 0
-      ? defaultOverrides?.server
+    defaultOverrides?.server != null && defaultOverrides.server >= 0
+      ? defaultOverrides.server
       : null
   );
   const [selectedProfile, setSelectedProfile] = useState<number>(
@@ -99,7 +99,7 @@ const AdvancedRequester = ({
 
   const { data: serverData, isValidating } =
     useSWR<ServiceCommonServerWithDetails>(
-      selectedServer !== null
+      selectedServer != null
         ? `/api/v1/service/${
             type === 'movie' ? 'radarr' : 'sonarr'
           }/${selectedServer}`
@@ -163,8 +163,9 @@ const AdvancedRequester = ({
 
     if (
       defaultServer &&
+      defaultServer.id != null &&
       defaultServer.id !== selectedServer &&
-      (!defaultOverrides || defaultOverrides.server === null)
+      (!defaultOverrides || defaultOverrides.server == null)
     ) {
       setSelectedServer(defaultServer.id);
     }
